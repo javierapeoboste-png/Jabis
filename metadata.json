@@ -1,0 +1,6 @@
+{
+  "name": "Jingle Studio AI",
+  "description": "Plataforma profesional para crear jingles publicitarios originales con inteligencia artificial, vista previa de 50 segundos y desbloqueo con Webpay Plus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

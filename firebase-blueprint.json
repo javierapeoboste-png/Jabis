@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public-safe user profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document under users/{userId}/private/info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Generated AI commercial jingle metadata and preview/unlock state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slogan": { "type": "string", "maxLength": 180 },
+        "businessDescription": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "promoType": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "musicStyle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "customStyle": { "type": "string", "maxLength": 80 },
+        "mood": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "keyPhrases": { "type": "string", "maxLength": 600 },
+        "voiceType": { "type": "string", "enum": ["femenina", "masculina", "duo", "automatica"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "lyrics": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["generating", "ready", "failed"] },
+        "isUnlocked": { "type": "boolean" },
+        "previewDuration": { "type": "number" },
+        "fullDuration": { "type": "number" },
+        "hasVideo": { "type": "boolean" },
+        "videoPreviewDuration": { "type": "number" },
+        "unlockedOrderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "userId", "brandName", "businessDescription", "promoType",
+        "musicStyle", "mood", "voiceType", "title", "lyrics",
+        "status", "isUnlocked", "previewDuration", "fullDuration",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Purchase order for unlocking a full jingle.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyOrder": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "songId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "songTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["CLP"] },
+        "discountApplied": { "type": "number" },
+        "promotionCode": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "paid", "failed", "cancelled"] },
+        "webpayToken": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "buyOrder", "userId", "songId", "brandName", "songTitle",
+        "amount", "currency", "discountApplied", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Verified Webpay Plus transaction record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "songId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyOrder": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "amount": { "type": "number" },
+        "authorizationCode": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "cardLast4": { "type": "string", "maxLength": 8 },
+        "paymentTypeCode": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "enum": ["AUTHORIZED", "FAILED", "REVERSED"] },
+        "receiptSignature": { "type": "string", "minLength": 16, "maxLength": 256 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderId", "songId", "userId", "buyOrder", "amount",
+        "authorizationCode", "status", "receiptSignature", "createdAt"
+      ]
+    },
+    "CommercialSettings": {
+      "title": "CommercialSettings",
+      "description": "Commercial configuration managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "priceClp": { "type": "number" },
+        "salesEnabled": { "type": "boolean" },
+        "discountPercent": { "type": "number" },
+        "previewDurationSeconds": { "type": "number" },
+        "unlockHeadline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "unlockDescription": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "musicProvider": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "webpayEnvironment": { "type": "string", "enum": ["integration", "production"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "priceClp", "salesEnabled", "discountPercent", "previewDurationSeconds",
+        "unlockHeadline", "unlockDescription", "musicProvider", "webpayEnvironment", "updatedAt"
+      ]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Promotional discount codes managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "discountPercent": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "description", "discountPercent", "active", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin user record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Public-safe user profile documents."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII document (email) strictly restricted to owner or admin."
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Generated AI jingles owned by users."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Webpay purchase orders owned by users."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Verified Webpay Plus payments."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CommercialSettings" },
+      "description": "Commercial and technical public-safe configuration."
+    },
+    "/promotions/{promotionId}": {
+      "schema": { "$ref": "#/entities/Promotion" },
+      "description": "Discount promotions managed by admins."
+    },
+    "/admin_users/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry restricted to verified admins."
+    }
+  }
+}

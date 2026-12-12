@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: jingle-studio-ai
+    runtime: docker
+    plan: starter            # el disco persistente requiere un plan de pago
+    healthCheckPath: /api/health
+    disk:
+      name: jingle-storage
+      mountPath: /app/storage
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false          # https://TU-SERVICIO.onrender.com (o tu dominio)
+      - key: KIE_API_KEY
+        sync: false
+      - key: KIE_MUSIC_MODEL
+        value: V6
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_VIDEO_MODEL
+        value: google/veo-3.1
+      - key: VIDEO_CLIPS
+        value: "2"
+      - key: VIDEO_CLIP_SECONDS
+        value: "6"
+      - key: WEBPAY_ENV
+        value: integration   # cambia a production para cobros reales
+      - key: WEBPAY_COMMERCE_CODE
+        sync: false
+      - key: WEBPAY_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
